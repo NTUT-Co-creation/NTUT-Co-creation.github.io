@@ -36,6 +36,14 @@ changed_files(){
     '*.html' 'images' ':!tools' ':!editor.html' | awk '{print $NF}'
 }
 
+# 一覧に出していない変更（ツール類など）があるかを調べる
+other_files(){
+  git -C "$REPO" -c core.quotepath=false status --porcelain -- \
+    ':!*.html' ':!images' | awk '{print $NF}'
+  git -C "$REPO" -c core.quotepath=false status --porcelain -- \
+    'tools' 'editor.html' | awk '{print $NF}'
+}
+
 show_changes(){
   local files t
   files=$(changed_files)
@@ -129,13 +137,24 @@ while true; do
       if ! show_changes; then
         echo "  公開できる変更がありません。"
       else
+        others=$(other_files | sort -u)
+        if [ -n "$others" ]; then
+          echo ""
+          echo "  ※ 上記のほかに、サイトの内容ではない変更もあります："
+          echo "$others" | sed 's|^|      |'
+          echo "     これらは公開に含めません（ツールの調整などです）。"
+          echo "     含めたい場合は、この画面を閉じてから手作業でコミットしてください。"
+        fi
         echo ""
         read -r "msg?  変更内容をひとことで（空欄なら「先生方による編集の反映」）： "
         [ -z "$msg" ] && msg="先生方による編集の反映"
         echo ""
         read -r "ok?  この内容で公開します。よろしいですか？ (y/n)： "
         if [ "$ok" = "y" ]; then
-          git_ add -A
+          # 一覧に出したものだけをコミットする（ツール類は巻き込まない）
+          changed_files | while read -r f; do
+            [ -n "$f" ] && git_ add -- "$f"
+          done
           git_ commit -q -m "$msg"
           if git_ push origin main; then
             echo ""
@@ -160,8 +179,11 @@ while true; do
         echo ""
         read -r "ok?  取り込んだ変更をすべて破棄します。よろしいですか？ (y/n)： "
         if [ "$ok" = "y" ]; then
-          git_ checkout -- .
-          git_ clean -fd -- '*.html' images >/dev/null 2>&1
+          # 一覧に出した範囲だけを元に戻す（ツール類には触れない）
+          changed_files | while read -r f; do
+            [ -n "$f" ] && git_ checkout -- "$f" 2>/dev/null || \
+              rm -f "$REPO/$f" 2>/dev/null
+          done
           echo "✓ 元に戻しました。"
           echo "  ※ OneDrive 側は変更されたままです。先生方に修正を依頼するか、"
           echo "     5 で最新のサイトを配り直してください。"
