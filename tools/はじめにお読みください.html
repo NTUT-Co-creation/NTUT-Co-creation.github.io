@@ -33,6 +33,9 @@
     padding:13px 17px;font-size:14px;color:#6b5300;margin:0;}
   .ok{background:#f1f8f3;border:1px solid #cfe6d8;border-radius:9px;
     padding:13px 17px;font-size:14px;color:#0a5128;margin:0;}
+  .warn{background:#fdf3f5;border:1px solid #eccfd7;border-radius:9px;
+    padding:14px 18px;font-size:14px;color:#7a2338;margin:0 0 12px;}
+  .warn b{font-weight:800;}
   .contact{text-align:center;color:var(--soft);font-size:14px;margin-top:30px;}
 </style>
 </head>
@@ -44,10 +47,37 @@
   <p class="lead">産学連携プロジェクトのウェブサイトは、このフォルダから編集できます。</p>
 
   <div class="card">
-    <h2><span class="num">1</span>編集をはじめる</h2>
+    <h2><span class="num">1</span>最初の1回だけ：フォルダをパソコンに追加する</h2>
+    <p class="warn">
+      <b>ブラウザで OneDrive を開いた画面では編集できません。</b>
+      その画面でファイルを開いても、中身が表示されるだけで保存ができません。
+      下の手順で、ご自分のパソコンから開ける状態にしてください。
+    </p>
+    <ol>
+      <li>共有のお知らせに書かれたリンクを開き、ブラウザで「産学連携サイト編集」フォルダを表示します。</li>
+      <li>画面上部の <b class="ui">自分のファイルへのショートカットの追加</b> を押します。</li>
+      <li>
+        エクスプローラー（Windows）または Finder（Mac）を開くと、
+        <b>OneDrive - 筑波技術大学・天久保</b> の中に「産学連携サイト編集」が現れます。
+        <span style="display:block;font-size:13.5px;color:var(--soft);margin-top:4px;">
+          ※ 現れるまで少し時間がかかることがあります。
+        </span>
+      </li>
+      <li>
+        そのフォルダを右クリックし、<b class="ui">このデバイス上で常に保持する</b> を選んでおくと、
+        写真の読み込みが速くなり動作が安定します。
+      </li>
+    </ol>
+    <p class="ok">
+      次回からはこの手順は不要です。エクスプローラーや Finder から直接開けます。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>編集ツールを開く</h2>
     <p>
-      このフォルダにある <b class="file">editor.html</b> をダブルクリックしてください。
-      編集ツールが開きます。
+      <b>エクスプローラー（Windows）または Finder（Mac）</b>で「産学連携サイト編集」フォルダを開き、
+      その中の <b class="file">editor.html</b> をダブルクリックしてください。編集ツールが開きます。
     </p>
     <p class="note">
       <b>Google Chrome</b> または <b>Microsoft Edge</b> で開いてください。
@@ -57,7 +87,7 @@
   </div>
 
   <div class="card">
-    <h2><span class="num">2</span>フォルダを選ぶ</h2>
+    <h2><span class="num">3</span>フォルダを選ぶ</h2>
     <p>
       右上の「<b>編集をはじめる</b>」を押すと、フォルダを選ぶ画面が出ます。
       <b>産学連携サイト編集</b> という名前のフォルダ（このファイルが入っているフォルダです）を選んで
@@ -77,7 +107,7 @@
   </div>
 
   <div class="card">
-    <h2><span class="num">3</span>編集して保存する</h2>
+    <h2><span class="num">4</span>編集して保存する</h2>
     <p>左の一覧から事例を選ぶと、次のものを直せます。</p>
     <ul>
       <li>文章（概要、担当者のコメント、期間、教員名など）</li>
@@ -95,7 +125,7 @@
   </div>
 
   <div class="card">
-    <h2><span class="num">4</span>公開されるまで</h2>
+    <h2><span class="num">5</span>公開されるまで</h2>
     <p>
       保存した内容は、<b>すぐには公開されません</b>。
       渡辺が内容を確認したうえで、ウェブサイトに反映します。
