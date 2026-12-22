@@ -87,6 +87,16 @@ if [ ! -d "$REPO/.git" ]; then
   echo ""; read -r "?Enter キーで閉じます"; exit 1
 fi
 
+# 自動公開などで GitHub 側が進んでいたら、先に手元を最新にする
+# （手元に変更があるときや、別の作業中のときは触らない）
+update_local(){
+  git_ fetch -q origin main 2>/dev/null || return 0
+  [ "$(git_ branch --show-current)" = "main" ] || return 0
+  [ -z "$(git_ status --porcelain --untracked-files=no)" ] || return 0
+  git_ merge -q --ff-only origin/main >/dev/null 2>&1 || true
+}
+update_local
+
 while true; do
   echo ""
   echo "  1) 先生方の変更を取り込む   OneDrive の編集内容を手元に持ってくる"
@@ -105,6 +115,7 @@ while true; do
         echo "！ OneDrive 側のフォルダがありません。先に「5) 最新のサイトを配る」を実行してください。"
       else
         echo "▶ OneDrive から取り込んでいます…"
+        update_local
         # editor.html は配布専用（先生方の編集対象ではない）ので戻さない
         rsync -a --exclude="editor.html" --exclude="はじめにお読みください.html" \
           "${FILTER[@]}" "$WORK/" "$REPO/"
@@ -156,6 +167,10 @@ while true; do
             [ -n "$f" ] && git_ add -- "$f"
           done
           git_ commit -q -m "$msg"
+          # 自動公開で GitHub 側が進んでいた場合に備えて、その上に重ねる
+          if ! git_ pull -q --rebase --autostash origin main; then
+            git_ rebase --abort 2>/dev/null
+          fi
           if git_ push origin main; then
             echo ""
             echo "✓ 公開しました。数分でサイトに反映されます。"
