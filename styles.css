@@ -171,6 +171,30 @@ a { color: var(--course-deep2); text-underline-offset: 2px; }
   clip-path: polygon(0 100%, 100% 0, 100% 100%);
 }
 
+/* トップページへ戻るリンク（ヘッダー上部とフッターの2か所） */
+.back-top {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+}
+
+.back-top a {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--course-deep2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--course-deep2);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.back-top a:hover { text-decoration: underline; }
+
+.case-footer .back-top { margin-bottom: 18px; }
+
 .case-header__eyebrow {
   display: flex;
   flex-wrap: wrap;
@@ -579,4 +603,5 @@ ul.outcome { padding: 0; }
 @media print {
   body { background: #fff; }
   .sheet { box-shadow: none; max-width: none; }
+  .back-top { display: none; }
 }
